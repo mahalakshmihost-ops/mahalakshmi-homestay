@@ -1,0 +1,63 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0077b6;
+  --color-brand-teal: #00b4d8;
+  --color-brand-green: #2d6a4f;
+  --color-brand-moss: #1b4332;
+  --color-brand-orange: #ff9f1c;
+  --color-brand-sand: #fdfcf0;
+  --color-brand-dark: #1a1c1e;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-sand text-brand-dark font-sans;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.glass-nav {
+  @apply bg-white/80 backdrop-blur-md border-b border-white/20;
+}
+
+.floating-whatsapp {
+  @apply fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform;
+}
+
+.luxury-card {
+  @apply bg-white rounded-[2rem] shadow-xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-300;
+}
+
+.btn-primary {
+  @apply bg-brand-blue text-white px-8 py-3 rounded-full font-black uppercase tracking-widest hover:bg-brand-moss transition-all shadow-lg hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-white text-brand-blue border-2 border-brand-blue px-8 py-3 rounded-full font-black uppercase tracking-widest hover:bg-brand-blue hover:text-white transition-all shadow-lg hover:scale-105 active:scale-95;
+}
+
+.highland-gradient {
+  background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+}
+
+.coastal-gradient {
+  background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+}
+
+@media print { @page { size: A4 portrait; margin: 10mm; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } nav, footer { display: none !important; } }
